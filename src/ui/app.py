@@ -2,6 +2,12 @@ import time
 import uuid
 import re
 import httpx
+import os
+from pathlib import Path
+import sys
+import threading
+import time
+import uvicorn
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -14,7 +20,43 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+  sys.path.insert(0, str(ROOT_DIR))
 
+# Sync Streamlit Cloud Secrets into os.environ for backend agents/Groq client
+for key in ("GROQ_API_KEY", "GROQ_MODEL"):
+  if key in st.secrets and not os.environ.get(key):
+    os.environ[key] = str(st.secrets[key])
+
+
+@st.cache_resource
+def start_embedded_a2a_server() -> bool:
+  """Boots the FastAPI A2A & Copilot gateway once in a background thread."""
+  try:
+    if httpx.get("http://127.0.0.1:8000/health", timeout=1.0).status_code == 200:
+      return True
+  except Exception:
+    pass
+
+  def _run_uvicorn():
+    from src.a2a.server import app as fastapi_app
+
+    uvicorn.run(fastapi_app, host="127.0.0.1", port=8000, log_level="warning")
+
+  thread = threading.Thread(target=_run_uvicorn, daemon=True)
+  thread.start()
+
+  for _ in range(30):
+    try:
+      if httpx.get("http://127.0.0.1:8000/health", timeout=1.0).status_code == 200:
+        return True
+    except Exception:
+      time.sleep(0.25)
+  return False
+
+
+start_embedded_a2a_server()
 st.html(
     """
     <script>
