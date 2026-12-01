@@ -209,11 +209,11 @@ class ProjectCopilot:
           f"Approved: {audit.get('approved', False)}, "
           f"Summary: {audit.get('final_summary', 'N/A')}"
       )
-   recent_turns = ""
+ recent_turns = ""
    if chat_history:
      for msg in chat_history[-2:]:
-     content = str(msg.get("content", ""))[:300]
-     recent_turns += f"{msg['role'].upper()}: {content}\n"
+      content = str(msg.get("content", ""))[:300]
+      recent_turns += f"{msg['role'].upper()}: {content}\n"
 
     prompt = (
         "You are the OptiMix AI Technical Copilot. Answer the user's question"
