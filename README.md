@@ -58,7 +58,7 @@ flowchart TB
 
 ---
 
-## 🎧 Flagship Case Study: AeroBuds Pro ANC (`SKU: AERO-ANC-01`)
+## 🎧 Flagship Case Study: AeroBuds Pro ANC (`SKU: AERO-ANC-01`):
 
 To ground the multi-agent negotiation in realistic D2C unit economics, OptiMix AI models paid acquisition for **AeroBuds Pro ANC** (True Wireless Active Noise Cancellation Earbuds, **MRP ₹2,999**) across three channels:
 1. **Google Search ($\alpha = 0.65$):** Captures high-intent, bottom-funnel shoppers comparing ANC earbuds under ₹3,000.
