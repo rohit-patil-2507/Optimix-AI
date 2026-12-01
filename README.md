@@ -228,6 +228,5 @@ The chat composer is positioned above a bounded, scrollable conversation panel. 
 ## 👤 Author
 
 **Rohit Patil**  
-* **Location:** Ahmedabad, India  
 * **Email:** [work.patilrohit@gmail.com](mailto:work.patilrohit@gmail.com)  
 * **LinkedIn:** [linkedin.com/in/rohit-patil-646074361](https://www.linkedin.com/in/rohit-patil-646074361)
