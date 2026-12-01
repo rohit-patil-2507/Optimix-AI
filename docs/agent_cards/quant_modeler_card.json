@@ -1,0 +1,9 @@
+{
+  "name": "QuantModelerAgent",
+  "description": "Runs historical SQL baselines and SciPy Adstock/Hill saturation optimization via MCP.",
+  "url": "http://localhost:8001",
+  "version": "1.0.0",
+  "capabilities": {"streaming": true, "pushNotifications": false},
+  "defaultInputModes": ["text", "data"],
+  "defaultOutputModes": ["data"]
+}

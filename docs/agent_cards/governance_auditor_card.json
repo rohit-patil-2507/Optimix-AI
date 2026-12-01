@@ -1,0 +1,9 @@
+{
+  "name": "GovernanceAuditorAgent",
+  "description": "Audits mathematical budget allocations against ChromaDB compliance policies via MCP.",
+  "url": "http://localhost:8002",
+  "version": "1.0.0",
+  "capabilities": {"streaming": true, "pushNotifications": false},
+  "defaultInputModes": ["data"],
+  "defaultOutputModes": ["text", "data"]
+}
