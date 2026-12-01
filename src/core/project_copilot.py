@@ -181,7 +181,7 @@ class ProjectCopilot:
       live_context: dict | None = None,
       language: str | None = None,
   ) -> str:
-    code_context = self._retrieve_relevant_code(question, top_k=5)
+    code_context = self._retrieve_relevant_code(question, top_k=3)[:2500]
     contains_devanagari = any("\u0900" <= char <= "\u097f" for char in question)
     asks_for_hindi = bool(re.search(
         r"\b(in\s+)?(hindi|hind[iī]|हिन्दी|हिंदी)\b",
@@ -209,11 +209,11 @@ class ProjectCopilot:
           f"Approved: {audit.get('approved', False)}, "
           f"Summary: {audit.get('final_summary', 'N/A')}"
       )
-
-    recent_turns = ""
-    if chat_history:
-      for msg in chat_history[-4:]:
-        recent_turns += f"{msg['role'].upper()}: {msg['content']}\n"
+   recent_turns = ""
+   if chat_history:
+     for msg in chat_history[-2:]:
+     content = str(msg.get("content", ""))[:300]
+     recent_turns += f"{msg['role'].upper()}: {content}\n"
 
     prompt = (
         "You are the OptiMix AI Technical Copilot. Answer the user's question"
